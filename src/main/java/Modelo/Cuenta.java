@@ -63,7 +63,7 @@ public class Cuenta {
         return false;
     }
     
-    public String mostarDatos() {
+    public String mostrarDatos() {
         return "Número de cuenta: " + numero +
                "\nDueño: " + nombre +
                "\nSaldo: $" + saldo +
