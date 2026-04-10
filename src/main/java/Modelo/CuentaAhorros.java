@@ -8,6 +8,17 @@ package Modelo;
  *
  * @author isabe
  */
-public class CuentaAhorros {
+public class CuentaAhorros extends Cuenta {
+    public CuentaAhorros(String nombre, int numero, double saldo, Fecha fecha){
+        super(nombre, numero, saldo, fecha);
+    }
     
+    @Override 
+    public boolean retirar(double valor){
+        if(valor>0 && valor<=saldo){
+            saldo -=valor;
+            return true;
+        }
+        return false;
+    }
 }
