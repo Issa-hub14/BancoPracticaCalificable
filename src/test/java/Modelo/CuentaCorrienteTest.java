@@ -4,10 +4,6 @@
  */
 package Modelo;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,77 +15,52 @@ public class CuentaCorrienteTest {
     
     public CuentaCorrienteTest() {
     }
+    private Fecha fecha= new Fecha(11, 4, 2026);
     
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
-    @BeforeEach
-    public void setUp() {
-    }
-    
-    @AfterEach
-    public void tearDown() {
-    }
-
-    /**
-     * Test of getSobregiro method, of class CuentaCorriente.
-     */
     @Test
     public void testGetSobregiro() {
-        System.out.println("getSobregiro");
-        CuentaCorriente instance = null;
-        double expResult = 0.0;
-        double result = instance.getSobregiro();
-        assertEquals(expResult, result, 0);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        CuentaCorriente cuenta = new CuentaCorriente("Isabella", 1002, 500, fecha, 100);
+        
+        assertEquals(100, cuenta.getSobregiro(), 0.01, "Falla en el test");
+       
     }
 
-    /**
-     * Test of setSobregiro method, of class CuentaCorriente.
-     */
-    @Test
-    public void testSetSobregiro() {
-        System.out.println("setSobregiro");
-        double sobregiro = 0.0;
-        CuentaCorriente instance = null;
-        instance.setSobregiro(sobregiro);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of retirar method, of class CuentaCorriente.
-     */
     @Test
     public void testRetirar() {
-        System.out.println("retirar");
-        double valor = 0.0;
-        CuentaCorriente instance = null;
-        boolean expResult = false;
-        boolean result = instance.retirar(valor);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of mostrarDatos method, of class CuentaCorriente.
-     */
-    @Test
-    public void testMostrarDatos() {
-        System.out.println("mostrarDatos");
-        CuentaCorriente instance = null;
-        String expResult = "";
-        String result = instance.mostrarDatos();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+       CuentaCorriente cuenta = new CuentaCorriente("Isabella", 1002, 500, fecha, 100);
+       boolean resultado = cuenta.retirar(100);
+       assertTrue(resultado, "Falla en el test");
+       assertEquals(400.0, cuenta.getSaldo(), "Falla en el test1");
     }
     
+    @Test
+    public void testRetirarSobregiro() {
+       CuentaCorriente cuenta = new CuentaCorriente("Isabella", 1002, 100, fecha, 200);
+       boolean resultado = cuenta.retirar(250);
+       assertTrue(resultado, "Falla en el test");
+       assertEquals(-150.0, cuenta.getSaldo(), 0.1, "Falla en el test2");
+    }
+    
+    @Test
+    public void testRetirarDemasiado() {
+       CuentaCorriente cuenta = new CuentaCorriente("Isabella", 1002, 100, fecha, 200);
+       boolean resultado = cuenta.retirar(400);
+       assertFalse(resultado, "Falla en el test");
+       assertEquals(100.0, cuenta.getSaldo(), 0.1, "Falla en el test3");
+    }
+ 
+    @Test
+    public void testMostrarDatos() {
+        CuentaCorriente cuenta = new CuentaCorriente("Isabella", 1002, 500.0, fecha, 200.0);
+        String datos = cuenta.mostrarDatos();
+        assertTrue(datos.contains("Sobregiro"),"Falla en el test4");
+        assertTrue(datos.contains("200.0"),"Falla en el test4");
+    }
+    
+     @Test
+    public void testConsignar() {
+        CuentaCorriente cuenta = new CuentaCorriente("Isabella", 1002, 500.0, fecha, 200.0);
+        cuenta.consignacion(300.0);
+        assertEquals(800.0, cuenta.getSaldo(), 0.01, "Falla en el test5");
+    }
 }
