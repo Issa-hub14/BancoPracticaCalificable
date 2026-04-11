@@ -11,11 +11,12 @@ package Vista;
 import Controlador.controladorBanco;
 
 public class VistaBanco extends javax.swing.JFrame {
-
+    private controladorBanco controlador;
     /**
      * Creates new form VistaBanco
      */
-    public VistaBanco() {
+    public VistaBanco(controladorBanco controlador) {
+        this.controlador = controlador;
         initComponents();
     }
 
@@ -339,7 +340,7 @@ public class VistaBanco extends javax.swing.JFrame {
             areaResultado.setText("El sobregiro debe ser un valor numérico válido.");
             return;
         }
-        String resultado = controladorBanco.agregarCuentaCorriente(
+        String resultado = controlador.agregarCuentaCorriente(
                 nombre.getText().trim(),
                 Integer.parseInt(numero.getText().trim()),
                 Double.parseDouble(saldo.getText().trim()),
@@ -397,7 +398,7 @@ public class VistaBanco extends javax.swing.JFrame {
         if (!camposNumerosValidos()) {
             return;
         }
-        String resultado = controladorBanco.agregarCuentaAhorros(
+        String resultado = controlador.agregarCuentaAhorros(
                 nombre.getText().trim(),
                 Integer.parseInt(numero.getText().trim()),
                 Double.parseDouble(saldo.getText().trim()),
@@ -511,7 +512,8 @@ public class VistaBanco extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new VistaBanco().setVisible(true);
+                controladorBanco controlador = new controladorBanco(100);
+                new VistaBanco(controlador).setVisible(true);
             }
         });
     }

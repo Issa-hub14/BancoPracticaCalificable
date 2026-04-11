@@ -74,7 +74,7 @@ public class Banco {
             return "Cuenta no encontrada.";
         }
         cuentaBuscar.consignacion(valor);
-        return "Consignación exitosa. Nuevo saldo: $" + cuentaBuscar.getSaldo();
+        return "Consignación exitosa. \nNuevo saldo: $" + cuentaBuscar.getSaldo();
     }
 
  
