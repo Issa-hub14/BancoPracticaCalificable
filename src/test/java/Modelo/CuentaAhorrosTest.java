@@ -4,10 +4,6 @@
  */
 package Modelo;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,36 +15,43 @@ public class CuentaAhorrosTest {
     
     public CuentaAhorrosTest() {
     }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
-    @BeforeEach
-    public void setUp() {
-    }
-    
-    @AfterEach
-    public void tearDown() {
-    }
+    private Fecha fecha= new Fecha(11, 4, 2026);
 
-    /**
-     * Test of retirar method, of class CuentaAhorros.
-     */
     @Test
     public void testRetirar() {
-        System.out.println("retirar");
-        double valor = 0.0;
-        CuentaAhorros instance = null;
-        boolean expResult = false;
-        boolean result = instance.retirar(valor);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+       CuentaAhorros cuenta = new  CuentaAhorros("Isabella", 1002, 500, fecha);
+       boolean resultado = cuenta.retirar(100);
+       assertTrue(resultado, "Falla en el test");
+       assertEquals(400.0, cuenta.getSaldo(), "Falla en el test1");
     }
     
+    @Test
+    public void testRetirarDemasiado() {
+        CuentaAhorros cuenta = new  CuentaAhorros("Isabella", 1002, 100, fecha);
+       boolean resultado = cuenta.retirar(400);
+       assertFalse(resultado, "Falla en el test");
+       assertEquals(100.0, cuenta.getSaldo(), 0.1, "Falla en el test2");
+    }
+ 
+    @Test
+    public void testMostrarDatos() {
+         CuentaAhorros cuenta = new  CuentaAhorros("Isabella", 1002, 500.0, fecha);
+        String datos = cuenta.mostrarDatos();
+        assertTrue(datos.contains("Isabella"),"Falla en el test3");
+        assertTrue(datos.contains("500.0"),"Falla en el test3");
+    }
+    
+     @Test
+    public void testConsignar() {
+        CuentaAhorros cuenta = new  CuentaAhorros("Isabella", 1002, 500.0, fecha);
+        cuenta.consignacion(300.0);
+        assertEquals(800.0, cuenta.getSaldo(), 0.01, "Falla en el test4");
+    }
+    
+    @Test
+    public void testConsignacionNegativa() {
+        CuentaAhorros cuenta = new CuentaAhorros("Isabella", 1001, 500.0, fecha);
+        cuenta.consignacion(-100.0);
+        assertEquals(500.0, cuenta.getSaldo(), 0.01, "Falla en el test5");
+    }
 }
