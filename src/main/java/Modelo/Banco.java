@@ -56,18 +56,24 @@ public class Banco {
         return null;
     }
 
-    public String mostrarCuentas() {
-        if (contador == 0) {
-            return "No hay cuentas registradas.";
-        }
-        String lista = "Cuentas registradas:\n";
+    public String mostrarDatosCuenta(String nombre) {
+        String resultado = "";
+        int encontradas = 0;
         for (int i = 0; i < contador; i++) {
-            lista += "- Cuenta N°: " + cuentas[i].getNumero() + "\n";
+            if (cuentas[i].getNombre().equalsIgnoreCase(nombre)) {
+                resultado += cuentas[i].mostrarDatos() + "\n\n";
+                encontradas++;
+            }
         }
-        return lista;
+        if (encontradas == 0) {
+            return "No se encontró una cuenta con ese nombre.";
+        }
+        if (encontradas > 1) {
+            resultado = "Se encontraron " + encontradas + " cuentas:\n\n" + resultado;
+        }
+        return resultado;
     }
 
-   
     public String consignar(int numero, double valor) {
         Cuenta cuentaBuscar = buscarCuenta(numero);
         if (cuentaBuscar == null) {
@@ -77,7 +83,6 @@ public class Banco {
         return "Consignación exitosa. \nNuevo saldo: $" + cuentaBuscar.getSaldo();
     }
 
- 
     public String retirar(int numero, double valor) {
         Cuenta cuentaBuscar = buscarCuenta(numero);
         if (cuentaBuscar == null) {

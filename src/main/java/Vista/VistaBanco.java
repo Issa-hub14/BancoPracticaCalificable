@@ -11,7 +11,9 @@ package Vista;
 import Controlador.controladorBanco;
 
 public class VistaBanco extends javax.swing.JFrame {
+
     private controladorBanco controlador;
+
     /**
      * Creates new form VistaBanco
      */
@@ -358,14 +360,14 @@ public class VistaBanco extends javax.swing.JFrame {
             areaResultado.setText("Ingrese número de cuenta y valor.");
             return;
         }
-        if (!esNumeroValido(numero.getText().trim()) || 
-            !esDecimalValido(valor.getText().trim())) {
+        if (!esNumeroValido(numero.getText().trim())
+                || !esDecimalValido(valor.getText().trim())) {
             areaResultado.setText("Verifique que los valores numéricos sean correctos.");
             return;
         }
         String resultado = controlador.consignar(
-            Integer.parseInt(numero.getText().trim()),
-            Double.parseDouble(valor.getText().trim())
+                Integer.parseInt(numero.getText().trim()),
+                Double.parseDouble(valor.getText().trim())
         );
         areaResultado.setText(resultado);
     }//GEN-LAST:event_consignarActionPerformed
@@ -376,16 +378,16 @@ public class VistaBanco extends javax.swing.JFrame {
             areaResultado.setText("Ingrese número de cuenta y valor.");
             return;
         }
-        if (!esNumeroValido(numero.getText().trim()) || 
-            !esDecimalValido(valor.getText().trim())) {
+        if (!esNumeroValido(numero.getText().trim())
+                || !esDecimalValido(valor.getText().trim())) {
             areaResultado.setText("Verifique que los valores numéricos sean correctos.");
             return;
         }
         String resultado = controlador.retirar(
-            Integer.parseInt(numero.getText().trim()),
-            Double.parseDouble(valor.getText().trim())
+                Integer.parseInt(numero.getText().trim()),
+                Double.parseDouble(valor.getText().trim())
         );
-        areaResultado.setText(resultado);    
+        areaResultado.setText(resultado);
     }//GEN-LAST:event_retirarActionPerformed
 
     private void ahorrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ahorrosActionPerformed
@@ -411,17 +413,21 @@ public class VistaBanco extends javax.swing.JFrame {
 
     private void datosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_datosActionPerformed
         // TODO add your handling code here:
-        if (numero.getText().trim().isEmpty()) {
-            areaResultado.setText("Ingrese el número de cuenta.");
-            return;
+        if (!numero.getText().trim().isEmpty()) {
+            if (!esNumeroValido(numero.getText().trim())) {
+                areaResultado.setText("El número de cuenta debe ser numérico.");
+                return;
+            }
+            areaResultado.setText(controlador.mostrarDatosCuenta(
+                    Integer.parseInt(numero.getText().trim())
+            ));
+        } else if (!nombre.getText().trim().isEmpty()) {
+            areaResultado.setText(controlador.mostrarDatosCuenta(
+                    nombre.getText().trim()
+            ));
+        } else {
+            areaResultado.setText("Ingrese número de cuenta o nombre para buscar.");
         }
-        if (!esNumeroValido(numero.getText().trim())) {
-            areaResultado.setText("El número de cuenta debe ser numérico.");
-            return;
-        }
-        areaResultado.setText(controlador.mostrarDatosCuenta(
-            Integer.parseInt(numero.getText().trim())
-        ));
     }//GEN-LAST:event_datosActionPerformed
 
     private void consultarSaldoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consultarSaldoActionPerformed
@@ -435,7 +441,7 @@ public class VistaBanco extends javax.swing.JFrame {
             return;
         }
         areaResultado.setText(controlador.consultarSaldo(
-            Integer.parseInt(numero.getText().trim())
+                Integer.parseInt(numero.getText().trim())
         ));
     }//GEN-LAST:event_consultarSaldoActionPerformed
 
@@ -482,7 +488,7 @@ public class VistaBanco extends javax.swing.JFrame {
         return true;
     }
 
-   /**
+    /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
@@ -516,7 +522,7 @@ public class VistaBanco extends javax.swing.JFrame {
                 new VistaBanco(controlador).setVisible(true);
             }
         });
-    } 
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton ahorros;
