@@ -482,7 +482,7 @@ public class VistaBanco extends javax.swing.JFrame {
         return true;
     }
 
-    /**
+   /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
@@ -516,7 +516,7 @@ public class VistaBanco extends javax.swing.JFrame {
                 new VistaBanco(controlador).setVisible(true);
             }
         });
-    }
+    } 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton ahorros;
