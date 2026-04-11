@@ -95,7 +95,7 @@
                                   <Component id="jLabel4" min="-2" pref="137" max="-2" attributes="0"/>
                                   <Component id="saldo" alignment="0" max="32767" attributes="0"/>
                                   <Component id="jLabel5" alignment="0" min="-2" pref="80" max="-2" attributes="0"/>
-                                  <Component id="sobrecargo" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="sobregiro" alignment="0" max="32767" attributes="0"/>
                                   <Component id="jLabel7" alignment="0" min="-2" pref="162" max="-2" attributes="0"/>
                                   <Component id="jLabel6" alignment="0" max="32767" attributes="0"/>
                                   <Group type="102" alignment="0" attributes="0">
@@ -142,7 +142,7 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
-                      <Component id="sobrecargo" min="-2" max="-2" attributes="0"/>
+                      <Component id="sobregiro" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="jPanel3" min="-2" max="-2" attributes="0"/>
                   </Group>
@@ -244,6 +244,9 @@
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Crear cuenta de AHORROS"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ahorrosActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="corriente">
                   <Properties>
@@ -273,11 +276,17 @@
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Mostrar datos de cuenta"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="datosActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="consultarSaldo">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Consultar saldo"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="consultarSaldoActionPerformed"/>
+                  </Events>
                 </Component>
               </SubComponents>
             </Container>
@@ -330,7 +339,7 @@
             </Component>
             <Component class="javax.swing.JTextField" name="dia">
             </Component>
-            <Component class="javax.swing.JTextField" name="sobrecargo">
+            <Component class="javax.swing.JTextField" name="sobregiro">
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel6">
               <Properties>
@@ -339,7 +348,7 @@
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel7">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Sobrecargo (solo corriente):"/>
+                <Property name="text" type="java.lang.String" value="Sobregiro (solo corriente):"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="mes">
@@ -358,7 +367,7 @@
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
           <SubComponents>
-            <Component class="javax.swing.JTextArea" name="jTextArea1">
+            <Component class="javax.swing.JTextArea" name="areaResultado">
               <Properties>
                 <Property name="columns" type="int" value="20"/>
                 <Property name="rows" type="int" value="5"/>

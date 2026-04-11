@@ -8,6 +8,8 @@ package Vista;
  *
  * @author isabe
  */
+import Controlador.controladorBanco;
+
 public class VistaBanco extends javax.swing.JFrame {
 
     /**
@@ -47,13 +49,13 @@ public class VistaBanco extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         saldo = new javax.swing.JTextField();
         dia = new javax.swing.JTextField();
-        sobrecargo = new javax.swing.JTextField();
+        sobregiro = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         mes = new javax.swing.JTextField();
         anio = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        areaResultado = new javax.swing.JTextArea();
         jLabel11 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -68,6 +70,11 @@ public class VistaBanco extends javax.swing.JFrame {
         jLabel10.setText("Monto (consignar o retirar):");
 
         ahorros.setText("Crear cuenta de AHORROS");
+        ahorros.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ahorrosActionPerformed(evt);
+            }
+        });
 
         corriente.setText("Crear cuenta CORRIENTE");
         corriente.addActionListener(new java.awt.event.ActionListener() {
@@ -91,8 +98,18 @@ public class VistaBanco extends javax.swing.JFrame {
         });
 
         datos.setText("Mostrar datos de cuenta");
+        datos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                datosActionPerformed(evt);
+            }
+        });
 
         consultarSaldo.setText("Consultar saldo");
+        consultarSaldo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                consultarSaldoActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -176,7 +193,7 @@ public class VistaBanco extends javax.swing.JFrame {
 
         jLabel6.setText("Fecha de apertura (dia/mes/año):");
 
-        jLabel7.setText("Sobrecargo (solo corriente):");
+        jLabel7.setText("Sobregiro (solo corriente):");
 
         mes.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -207,7 +224,7 @@ public class VistaBanco extends javax.swing.JFrame {
                             .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(saldo)
                             .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(sobrecargo)
+                            .addComponent(sobregiro)
                             .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(jPanel2Layout.createSequentialGroup()
@@ -247,14 +264,14 @@ public class VistaBanco extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel7)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(sobrecargo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(sobregiro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jScrollPane1.setViewportView(jTextArea1);
+        areaResultado.setColumns(20);
+        areaResultado.setRows(5);
+        jScrollPane1.setViewportView(areaResultado);
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 3, 14)); // NOI18N
         jLabel11.setText("Resultado");
@@ -310,15 +327,159 @@ public class VistaBanco extends javax.swing.JFrame {
 
     private void corrienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_corrienteActionPerformed
         // TODO add your handling code here:
+        if (nombre.getText().isEmpty() || numero.getText().isEmpty() || saldo.getText().isEmpty() || dia.getText().isEmpty()
+                || mes.getText().isEmpty() || anio.getText().isEmpty() || sobregiro.getText().isEmpty()) {
+            areaResultado.setText("Debes completar todos los campos.");
+            return;
+        }
+        if (!camposNumerosValidos()) {
+            return;
+        }
+        if (!esDecimalValido(sobregiro.getText().trim())) {
+            areaResultado.setText("El sobregiro debe ser un valor numérico válido.");
+            return;
+        }
+        String resultado = controladorBanco.agregarCuentaCorriente(
+                nombre.getText().trim(),
+                Integer.parseInt(numero.getText().trim()),
+                Double.parseDouble(saldo.getText().trim()),
+                Integer.parseInt(dia.getText().trim()),
+                Integer.parseInt(mes.getText().trim()),
+                Integer.parseInt(anio.getText().trim()),
+                Double.parseDouble(sobregiro.getText().trim())
+        );
+        areaResultado.setText(resultado);
     }//GEN-LAST:event_corrienteActionPerformed
 
     private void consignarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consignarActionPerformed
         // TODO add your handling code here:
+        if (numero.getText().trim().isEmpty() || valor.getText().trim().isEmpty()) {
+            areaResultado.setText("Ingrese número de cuenta y valor.");
+            return;
+        }
+        if (!esNumeroValido(numero.getText().trim()) || 
+            !esDecimalValido(valor.getText().trim())) {
+            areaResultado.setText("Verifique que los valores numéricos sean correctos.");
+            return;
+        }
+        String resultado = controlador.consignar(
+            Integer.parseInt(numero.getText().trim()),
+            Double.parseDouble(valor.getText().trim())
+        );
+        areaResultado.setText(resultado);
     }//GEN-LAST:event_consignarActionPerformed
 
     private void retirarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_retirarActionPerformed
         // TODO add your handling code here:
+        if (numero.getText().trim().isEmpty() || valor.getText().trim().isEmpty()) {
+            areaResultado.setText("Ingrese número de cuenta y valor.");
+            return;
+        }
+        if (!esNumeroValido(numero.getText().trim()) || 
+            !esDecimalValido(valor.getText().trim())) {
+            areaResultado.setText("Verifique que los valores numéricos sean correctos.");
+            return;
+        }
+        String resultado = controlador.retirar(
+            Integer.parseInt(numero.getText().trim()),
+            Double.parseDouble(valor.getText().trim())
+        );
+        areaResultado.setText(resultado);    
     }//GEN-LAST:event_retirarActionPerformed
+
+    private void ahorrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ahorrosActionPerformed
+        // TODO add your handling code here:
+        if (nombre.getText().isEmpty() || numero.getText().isEmpty() || saldo.getText().isEmpty() || dia.getText().isEmpty()
+                || mes.getText().isEmpty() || anio.getText().isEmpty()) {
+            areaResultado.setText("Debes completar todos los campos.");
+            return;
+        }
+        if (!camposNumerosValidos()) {
+            return;
+        }
+        String resultado = controladorBanco.agregarCuentaAhorros(
+                nombre.getText().trim(),
+                Integer.parseInt(numero.getText().trim()),
+                Double.parseDouble(saldo.getText().trim()),
+                Integer.parseInt(dia.getText().trim()),
+                Integer.parseInt(mes.getText().trim()),
+                Integer.parseInt(anio.getText().trim())
+        );
+        areaResultado.setText(resultado);
+    }//GEN-LAST:event_ahorrosActionPerformed
+
+    private void datosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_datosActionPerformed
+        // TODO add your handling code here:
+        if (numero.getText().trim().isEmpty()) {
+            areaResultado.setText("Ingrese el número de cuenta.");
+            return;
+        }
+        if (!esNumeroValido(numero.getText().trim())) {
+            areaResultado.setText("El número de cuenta debe ser numérico.");
+            return;
+        }
+        areaResultado.setText(controlador.mostrarDatosCuenta(
+            Integer.parseInt(numero.getText().trim())
+        ));
+    }//GEN-LAST:event_datosActionPerformed
+
+    private void consultarSaldoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consultarSaldoActionPerformed
+        // TODO add your handling code here:
+        if (numero.getText().trim().isEmpty()) {
+            areaResultado.setText("Ingrese el número de cuenta.");
+            return;
+        }
+        if (!esNumeroValido(numero.getText().trim())) {
+            areaResultado.setText("El número de cuenta debe ser numérico.");
+            return;
+        }
+        areaResultado.setText(controlador.consultarSaldo(
+            Integer.parseInt(numero.getText().trim())
+        ));
+    }//GEN-LAST:event_consultarSaldoActionPerformed
+
+    private boolean esNumeroValido(String texto) {
+        if (texto.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < texto.length(); i++) {
+            if (!Character.isDigit(texto.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean esDecimalValido(String texto) {
+        if (texto.isEmpty()) {
+            return false;
+        }
+        int puntos = 0;
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+            if (c == '.') {
+                puntos++;
+                if (puntos > 1) {
+                    return false;
+                }
+            } else if (!Character.isDigit(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean camposNumerosValidos() {
+        if (!esNumeroValido(numero.getText())
+                || !esDecimalValido(saldo.getText())
+                || !esNumeroValido(dia.getText())
+                || !esNumeroValido(mes.getText())
+                || !esNumeroValido(anio.getText())) {
+            areaResultado.setText("Verifique que los valores numéricos sean correctos.");
+            return false;
+        }
+        return true;
+    }
 
     /**
      * @param args the command line arguments
@@ -358,6 +519,7 @@ public class VistaBanco extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton ahorros;
     private javax.swing.JTextField anio;
+    private javax.swing.JTextArea areaResultado;
     private javax.swing.JButton consignar;
     private javax.swing.JButton consultarSaldo;
     private javax.swing.JButton corriente;
@@ -377,13 +539,12 @@ public class VistaBanco extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextField mes;
     private javax.swing.JTextField nombre;
     private javax.swing.JTextField numero;
     private javax.swing.JButton retirar;
     private javax.swing.JTextField saldo;
-    private javax.swing.JTextField sobrecargo;
+    private javax.swing.JTextField sobregiro;
     private javax.swing.JTextField valor;
     // End of variables declaration//GEN-END:variables
 }
