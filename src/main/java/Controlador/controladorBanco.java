@@ -29,7 +29,7 @@ public class controladorBanco {
         if (dia < 1 || dia > 31) {
             return false;
         }
-        if (anio < 1900 || anio > 2100) {
+        if (anio < 0 || anio > 2100) {
             return false;
         }
         return true;
